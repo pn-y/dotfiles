@@ -1,6 +1,3 @@
 ---
 
-- include: 'oh-my-zsh.yml'
-- include: 'vim.yml'
-# - include: 'dotfiles.yml'
-- include: 'addons.yml'
+- import_playbook: oh-my-zsh.yml

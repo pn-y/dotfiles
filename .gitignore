@@ -4,3 +4,4 @@
 *.retry
 *.log
 TAGS
+.zshrc.local

@@ -1,2 +1,4 @@
 .pryrc
-
+.DS_Store
+.vscode/
+.sisyphus/

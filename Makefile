@@ -1,5 +1,5 @@
 all:
-	ansible-playbook all.yml -i local -vv -K
+	ansible-playbook all.yml -i local --tags zsh
 
 install_addons:
 	ansible-playbook addons.yml -i local -vv -K --tags $(TAGS)

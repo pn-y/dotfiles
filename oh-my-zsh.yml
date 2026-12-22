@@ -2,12 +2,15 @@
 
 - hosts: all
   vars:
-    ansible_python_interpreter: '/usr/bin/env python3'
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  gather_facts: false
   tasks:
-    - git:
-        repo: 'hhttps://github.com/robbyrussell/oh-my-zsh'
+    - name: Install Oh My Zsh
+      git:
+        repo: https://github.com/ohmyzsh/ohmyzsh.git
         dest: ~/.oh-my-zsh
+        update: false
+      tags: zsh
 
-    - file: src={{ curdir }}/files/{{ item }} dest=~/.{{ item }} state=link
-      with_items:
-        - zshrc
+    - import_tasks: zsh-link.yml
+      tags: zsh

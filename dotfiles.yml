@@ -1,6 +1,7 @@
 - hosts: all
   vars:
-    ansible_python_interpreter: '/usr/bin/env python3'
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  gather_facts: false
   tasks:
     - name: .gitconfig
       file: src={{ playbook_dir }}/files/gitconfig dest=~/.gitconfig state=link force=yes
@@ -10,8 +11,7 @@
       file: src={{ playbook_dir }}/files/gitignore_global dest=~/.gitignore_global state=link force=yes
       tags: git
 
-    - name: .zshrc
-      file: src={{ playbook_dir }}/files/zshrc dest=~/.zshrc state=link force=yes
+    - import_tasks: zsh-link.yml
       tags: zsh
 
     - name: .tmux.conf
