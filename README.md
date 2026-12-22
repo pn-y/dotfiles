@@ -12,10 +12,10 @@ Configuration files for editors and other UNIX tools. This is to make it easier 
 
 ## New Mac setup
 
-Clone this repo to a location you plan to keep, then run these commands from its root:
+Install Homebrew and clone this repo to a location you plan to keep. Run these commands from its root:
 
 ```sh
-brew install gitleaks ansible
+brew bundle install --no-upgrade
 git config --local core.hooksPath .githooks
 make
 ```
@@ -37,3 +37,5 @@ ln -s "$PWD/files/zshrc" "${ZDOTDIR:-$HOME}/.zshrc"
 ```
 
 For the default `~/.zshrc` location, you can also run `ansible-playbook dotfiles.yml -i local --tags zsh`. The Zsh task refuses to replace an existing regular file.
+
+If you install RVM, you can also link `files/zlogin` to `${ZDOTDIR:-$HOME}/.zlogin` to load RVM in login shells. If you already have a `.zlogin`, merge the RVM block into it.

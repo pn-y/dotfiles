@@ -47,25 +47,6 @@ if (( $+functions[compdef] )) && [[ -r "$BUN_INSTALL/_bun" ]]; then
   source "$BUN_INSTALL/_bun"
 fi
 
-alias opencode-work='opencode-profile work'
-alias opencode-personal='opencode-profile personal'
-
-opencode-profile() {
-  local profile="${1:-work}"
-  if (( $# )); then
-    shift
-  fi
-  local profiles_dir="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/profiles"
-  local config_dir="$profiles_dir/$profile"
-
-  if [[ ! -d "$config_dir" ]]; then
-    print -u2 -- "OpenCode profile '$profile' not found at $config_dir"
-    return 1
-  fi
-
-  OPENCODE_CONFIG_DIR="$config_dir" opencode "$@"
-}
-
 if [[ -r "${ZDOTDIR:-$HOME}/.zshrc.local" ]]; then
   source "${ZDOTDIR:-$HOME}/.zshrc.local"
 fi
